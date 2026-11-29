@@ -2,6 +2,13 @@
 
 Changes to the AI Skills Kit that you can see on the site or in the installer.
 
+## 2026-11-29
+
+### ✨ New
+
+- **Usage rule**: The installer asks if every Claude Code session must work until 96% of the 5-hour plan limit and stop only then. If you say yes, Claude checks the usage every 30 minutes and more often as the usage goes up. It never checks more often than every 7 minutes.
+- **Auto-compact at 80%**: The installer asks if Claude Code must compact the conversation when the context is 80% full. If you say yes, it adds one setting to `~/.claude/settings.json` and keeps your other settings.
+
 ## 2026-11-27
 
 ### ✨ New

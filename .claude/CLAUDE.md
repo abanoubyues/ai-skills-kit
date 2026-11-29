@@ -71,3 +71,20 @@ Before you give Neil instructions for a website or a web console, open that exac
 3. If you cannot open the page, tell Neil. Mark the instruction "not checked on the live page". Check it at the next chance.
 
 The installer offers the same rule to other users, in `install-skills.md`, "Website rule". Keep the two texts the same, except for the name of the user.
+
+## Plan usage limit
+
+Read the 5-hour session usage of the plan with `mcp__ccd_session_mgmt__get_usage` in the Claude app, or with `/usage` in the CLI.
+
+1. Stop work only when the 5-hour session usage is 96% or more. Then do not start a new step. Tell Neil the percent and the reset time. Continue the remaining steps after the reset.
+2. Do not stop or pause work because of usage below 96%. Stop before 96% only when Neil tells you to stop.
+3. Check the usage at the start of a task and before each large step.
+4. During long work, check again at these intervals. Never check more often than every 7 minutes.
+   - below 70%: every 30 minutes
+   - 70% to 84%: every 20 minutes
+   - 85% to 89%: every 15 minutes
+   - 90% to 93%: every 10 minutes
+   - 94% and more: every 7 minutes
+
+The installer offers the same rule ("Usage rule") and the auto-compact setting (Step 9) to other users. Keep the texts the same, except for the name of the user.
+

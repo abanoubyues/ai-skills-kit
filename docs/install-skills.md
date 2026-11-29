@@ -88,7 +88,10 @@ Use these rules to find the selected items in the user's message or answer:
 
 1. Tell the user the list of items that you will install.
 2. Items 8 (asd-ste100), 13 (security-audit), 14 (building-with-ai) and 15 (click-path-audit) have session rules. If the user selected one or more of them, ask which of them every Claude Code session must use. With Method A, ask one question with one option for each of these selected items, and let the user select more than one. With Method B, ask "Which of these skills must every Claude Code session use? Reply with the numbers, or 'none'." Keep the answer for the "Extra step: session rules".
-3. Ask the user one more question: "Must every Claude Code session check a website before it gives you steps for that website?" This rule needs no skill. Ask it also when the user selected none of items 8, 13, 14 and 15. With Method A, you can add it as one more option in the question of item 2. Keep the answer for the "Extra step: session rules".
+3. Ask the user about three general settings. They need no skill. Ask about them also when the user selected none of items 8, 13, 14 and 15. With Method A, ask one question with three options, and let the user select more than one. With Method B, ask the three questions in one message. Keep the answers.
+   - Website rule: "Must every Claude Code session check a website before it gives you steps for that website?"
+   - Usage rule: "Must every Claude Code session work until 96% of the 5-hour plan limit, and stop only then?"
+   - Auto-compact: "Must Claude Code compact the conversation when the context is 80% full?"
 4. Go to Step 2.
 
 ## Step 2: Write one install script
@@ -165,7 +168,7 @@ sh "${SKILLS_DIR:?}/impeccable/scripts/impeccable" --version >/dev/null 2>&1 || 
 
 You asked the user about these rules in Step 1d. For each skill that the user selected there, put one rule step in the script, after the OK line of that skill. Do not add a rule for a skill that the user did not select there. Do not add a rule for a skill whose row did not write an OK line.
 
-If the user said yes to the website rule, put its rule step in the script before Step 7. Use `website rule` as the name in the OK line.
+If the user said yes to the website rule or to the usage rule, put its rule step in the script before Step 7. Use `website rule` or `usage rule` as the name in the OK line.
 
 Each rule step: if `$HOME/.claude/CLAUDE.md` does not contain the heading of the rule, add the rule to the end of that file. Put an empty line before the rule text. Create the file if it does not exist. The heading is the first line of the rule text. Write the rule text into the script with a quoted heredoc (`<<'RULE'`), so that the shell does not change it. Then write `echo "OK: session rule for <skill>"`.
 
@@ -242,6 +245,24 @@ Before you give the user instructions for a website or a web console, or write t
 3. If you cannot open the page (a sign-in that only the user can do, the browser extension is off, or the page shows a secret), tell the user. Mark the instruction "not checked on the live page". Check it at the next chance.
 ```
 
+**Usage rule (no item)**
+
+```markdown
+## Plan usage limit
+
+Read the 5-hour session usage of the plan with `/usage`, or with the usage tool of the Claude app if you have one.
+
+1. Stop work only when the 5-hour session usage is 96% or more. Then do not start a new step. Tell the user the percent and the reset time. Continue the remaining steps after the reset.
+2. Do not stop or pause work because of usage below 96%. Stop before 96% only when the user tells you to stop.
+3. Check the usage at the start of a task and before each large step, for example a workflow, a group of subagents or a publish round.
+4. During long work, check again at these intervals. The interval gets shorter as the usage goes up. It is never shorter than 7 minutes.
+   - below 70%: every 30 minutes
+   - 70% to 84%: every 20 minutes
+   - 85% to 89%: every 15 minutes
+   - 90% to 93%: every 10 minutes
+   - 94% and more: every 7 minutes
+```
+
 ## Step 5: Install the Python skills from Table 2 (item 2)
 
 Do this step only if the user selected item 2.
@@ -305,3 +326,20 @@ At the end of the script, run `rm -rf "${WORK:?}"`. Then write `echo "Done. Rest
 1. Read the script output.
 2. Tell the user the result for each item: installed (an `OK:` line) or failed (a `FAILED:` line, with the error text).
 3. Tell the user to restart Claude Code. Claude Code loads new skills and plugins only at start.
+
+## Step 9: Auto-compact setting
+
+Do this step only if the user said yes to auto-compact in Step 1d. This step changes a settings file, not CLAUDE.md. Do not put it in the install script.
+
+The setting: in `~/.claude/settings.json`, the `env` object must contain `"CLAUDE_AUTOCOMPACT_PCT_OVERRIDE": "80"`. Claude Code then compacts the conversation when the context is 80% full.
+
+1. In run mode, read `~/.claude/settings.json` first. If the file does not exist, create it with `{}` in it.
+2. Add the key to the `env` object. Create the `env` object if it does not exist. Keep all other keys and values.
+3. Make sure that the file is valid JSON after the change. If it is not valid, restore the old text and tell the user.
+4. In script mode, do not edit the file. Show the user the three lines below. Tell the user to add them to `~/.claude/settings.json` and to keep the other keys.
+
+```json
+"env": {
+  "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE": "80"
+}
+```
