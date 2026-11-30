@@ -2,6 +2,12 @@
 
 Changes to the AI Skills Kit that you can see on the site or in the installer.
 
+## 2026-11-30
+
+### 🔧 Improvements
+
+- **New address**: The kit moved to a new GitHub owner. The site is now https://abanoubyues.github.io/ai-skills-kit/ and the repo is https://github.com/abanoubyues/ai-skills-kit. All links on the page, in the README and in the installer use the new address. The old nnabil-prog address no longer opens the site.
+
 ## 2026-11-29
 
 ### ✨ New
@@ -45,14 +51,14 @@ Changes to the AI Skills Kit that you can see on the site or in the installer.
 
 ### 🔧 Improvements
 
-- **One way to install**: The skill picker is now the only installer. Drop [install-skills.md](https://nnabil-prog.github.io/ai-skills-kit/install-skills.md) into any AI chat, or copy the prompt from the page into Claude Code. The kit no longer has the `curl` install command or `install.sh`.
+- **One way to install**: The skill picker is now the only installer. Drop [install-skills.md](https://abanoubyues.github.io/ai-skills-kit/install-skills.md) into any AI chat, or copy the prompt from the page into Claude Code. The kit no longer has the `curl` install command or `install.sh`.
 - **Kit skills only**: The lists no longer show the skills that come with a claude.ai account. These are docx, pdf, pptx, xlsx, docs, google-workspace, consolidate-memory, import-memory, setup-claude, setup-cowork, skill-creator, explain-usage and morning. The Skills list shows 20 skills.
 
 ## 2026-11-17 (update 4)
 
 ### ✨ New
 
-- **Skill picker for any AI**: Drop [install-skills.md](https://nnabil-prog.github.io/ai-skills-kit/install-skills.md) into any AI chat. The AI shows a list with a checkbox next to each skill and an "All" option. Select the skills that you want, and the AI installs them.
+- **Skill picker for any AI**: Drop [install-skills.md](https://abanoubyues.github.io/ai-skills-kit/install-skills.md) into any AI chat. The AI shows a list with a checkbox next to each skill and an "All" option. Select the skills that you want, and the AI installs them.
 - **Script for chat-only AIs**: If the AI cannot run commands on your computer, it gives you one script to run instead.
 
 ### 🔧 Improvements
@@ -71,13 +77,13 @@ Changes to the AI Skills Kit that you can see on the site or in the installer.
 
 ### ✨ New
 
-- **New name**: The kit is now the AI Skills Kit. The new address is https://nnabil-prog.github.io/ai-skills-kit/. The old claude-skills-kit address no longer works.
-- **Install only some skills**: Give Claude [install-skills.md](https://nnabil-prog.github.io/ai-skills-kit/install-skills.md) and name the skills that you want, or say "all". Claude installs them and tells you the result for each one.
+- **New name**: The kit is now the AI Skills Kit. The new address is https://abanoubyues.github.io/ai-skills-kit/. The old claude-skills-kit address no longer works.
+- **Install only some skills**: Give Claude [install-skills.md](https://abanoubyues.github.io/ai-skills-kit/install-skills.md) and name the skills that you want, or say "all". Claude installs them and tells you the result for each one.
 - **Full README**: The repo README now has the same text and tables as the page.
 
 ### 🔧 Improvements
 
-- **New install command**: `curl -fsSL https://nnabil-prog.github.io/ai-skills-kit/install.sh | bash`. The script did not change.
+- **New install command**: `curl -fsSL https://abanoubyues.github.io/ai-skills-kit/install.sh | bash`. The script did not change.
 
 ## 2026-11-17
 

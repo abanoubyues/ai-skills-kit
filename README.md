@@ -2,7 +2,7 @@
 
 Neil's own skills and plugins, and one file that puts them on another PC. Skills that ship with the app aren't listed.
 
-Site: https://nnabil-prog.github.io/ai-skills-kit/ · [Changelog](docs/CHANGELOG.md)
+Site: https://abanoubyues.github.io/ai-skills-kit/ · [Changelog](docs/CHANGELOG.md)
 
 ## Install on another PC
 
@@ -11,7 +11,7 @@ Drop [install-skills.md](docs/install-skills.md) into any AI chat. The AI shows 
 In Claude Code you can paste the link instead:
 
 ```text
-Follow https://nnabil-prog.github.io/ai-skills-kit/install-skills.md
+Follow https://abanoubyues.github.io/ai-skills-kit/install-skills.md
 ```
 
 ## Skills · 23

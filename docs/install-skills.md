@@ -2,7 +2,7 @@
 
 You are an AI assistant. The user gave you this file. Do the steps below in sequence. Do not install anything before the user selects items in Step 1.
 
-Kit page: https://nnabil-prog.github.io/ai-skills-kit/
+Kit page: https://abanoubyues.github.io/ai-skills-kit/
 
 The skills and plugins in this kit are for Claude Code. They install into the folder `~/.claude/skills` and into Claude Code's plugin list.
 
@@ -147,8 +147,8 @@ The `<clone>` value is the repo name with `/` changed to `__`. Example: `ertugru
 | 3 | apex | melvynx/aiblueprint | agents-config/skills/apex |
 | 4 | thermo-nuclear-code-quality-review | cursor/plugins | thermos/skills/thermo-nuclear-code-quality-review |
 | 13 | security-audit | cloudflare/security-audit-skill | skills/security-audit |
-| 14 | building-with-ai | nnabil-prog/ai-skills-kit | skills/building-with-ai |
-| 15 | click-path-audit | nnabil-prog/ai-skills-kit | skills/click-path-audit |
+| 14 | building-with-ai | abanoubyues/ai-skills-kit | skills/building-with-ai |
+| 15 | click-path-audit | abanoubyues/ai-skills-kit | skills/click-path-audit |
 | 5 | impeccable | pbakaus/impeccable | .claude/skills/impeccable |
 | 6 | make-interfaces-feel-better | jakubkrehel/make-interfaces-feel-better | skills/make-interfaces-feel-better |
 | 7 | changelog-generator | ComposioHQ/awesome-claude-skills | changelog-generator |
